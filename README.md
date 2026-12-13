@@ -221,3 +221,7 @@ Checkout the [contribution guidelines](/CONTRIBUTING.md) for more information.
    <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=supabase-community/supabase-kt&type=date&legend=top-left" />
  </picture>
 </a>
+
+## Openstead Studio
+
+See the [Openstead Studio setup guide](openstead/README.md) for local Studio configuration.
