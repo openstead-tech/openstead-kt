@@ -1,0 +1,25 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>tech.openstead</groupId><artifactId>studio-connect-smoke</artifactId><version>1.0.0</version>
+  <properties><kotlin.version>2.4.21</kotlin.version></properties>
+  <dependencies>
+    <dependency><groupId>io.github.jan-tennert.supabase</groupId><artifactId>postgrest-kt-jvm</artifactId><version>3.9.0</version></dependency>
+    <dependency><groupId>io.ktor</groupId><artifactId>ktor-client-cio-jvm</artifactId><version>3.6.0</version></dependency>
+  </dependencies>
+  <build>
+    <sourceDirectory>${project.basedir}/src/main/kotlin</sourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-maven-plugin</artifactId><version>${kotlin.version}</version>
+        <executions><execution><id>compile</id><phase>compile</phase><goals><goal>compile</goal></goals></execution></executions>
+        <configuration><compilerPlugins><plugin>kotlinx-serialization</plugin></compilerPlugins></configuration>
+        <dependencies>
+          <dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-maven-serialization</artifactId><version>${kotlin.version}</version></dependency>
+        </dependencies>
+      </plugin>
+      <plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.6.1</version>
+        <configuration><mainClass>MainKt</mainClass></configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

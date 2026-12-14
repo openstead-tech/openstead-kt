@@ -13,3 +13,13 @@ val client = createSupabaseClient(projectUrl, publishableKey) {
 ```
 
 Replace `example` in sample queries with a table your project exposes and permits through RLS.
+
+## Local smoke check
+
+Load the [disposable test fixture](https://github.com/openstead-tech/studio-mcp/blob/studio-local-connect-smoke/openstead/sdk-smoke-fixture.sql) in Studio. Set `OPENSTEAD_URL` and `OPENSTEAD_PUBLISHABLE_KEY` (the legacy anon key is also supported) to that project's Connect values. From the `openstead` directory run:
+
+```sh
+mvn -f smoke/pom.xml compile exec:java
+```
+
+The check reads one synthetic row through the project gateway under the anonymous role.
